@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Solana Long-Tail Risk Screener — Demo</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 16px}video{width:100%;background:#000}</style></head>
+<body><h1>Solana Long-Tail Risk Screener — Demo Video</h1>
+<p id="s">Loading demo video parts from this repository…</p>
+<video id="v" controls playsinline></video>
+<p>Source file: demo.mp4 (5,579,952 bytes, MD5 4c59b1acf59e7e652866c0172ac0d449), stored as base64 parts in <code>demo-parts/</code> because the upload channel used is text-only. This page reassembles and plays it in your browser. To get the file: <code>cat demo-parts/part-* | base64 -d &gt; demo.mp4</code></p>
+<script>
+(async()=>{try{
+ const parts=[];
+ for(let i=0;i<10;i++){const r=await fetch('demo-parts/part-'+String(i).padStart(2,'0'));if(!r.ok)throw new Error('part '+i+' HTTP '+r.status);parts.push(await r.text());document.getElementById('s').textContent='Loaded part '+(i+1)+'/10…';}
+ const bin=atob(parts.join('').replace(/\s/g,''));
+ const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+ const v=document.getElementById('v');v.src=url;
+ document.getElementById('s').innerHTML='Ready. <a href="'+url+'" download="demo.mp4">Download demo.mp4</a>';
+}catch(e){document.getElementById('s').textContent='Failed to load: '+e.message;}})();
+</script></body></html>
