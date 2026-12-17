@@ -1,3 +1,5 @@
+**Demo video (permanent):** https://github.com/qzh1232002-lang/solana-longtail-risk-screener/blob/main/demo.mp4
+
 # Solana Long-Tail Risk Screener
 
 A single-file web app that screens Solana-ecosystem tokens for long-tail risk —
